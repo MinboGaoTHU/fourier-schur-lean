@@ -1,0 +1,6 @@
+PASS endpoints Comparator.compareAt and Comparator.checkAxioms for 27898 targets
+PASS obstructions Comparator.compareAt and Comparator.checkAxioms for 457 targets
+PASS comparator Comparator.compareAt and Comparator.checkAxioms for 45614 targets
+PASS axiom traversal from 83881 theorems and 27300 definitions
+Replaying 113073 declarations over the Lean and mathlib imports
+PASS Lean kernel replay of 539 solution modules

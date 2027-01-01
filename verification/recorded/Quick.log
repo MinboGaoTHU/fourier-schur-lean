@@ -1,0 +1,26 @@
+FourierSchur.Paper.theorem_1_1 :
+  FourierSchur.Main.Theorem_1_1 ∧
+    ∀ (τ : ℝ),
+      FourierSchur.Rank.omega < τ →
+        ∃ C c,
+          0 < C ∧
+            0 < c ∧
+              ∀ (n d w : ℕ) (ε : ℝ),
+                2 ≤ n →
+                  2 ≤ d →
+                    1 ≤ w →
+                      0 < ε →
+                        ε < 1 →
+                          FourierSchur.GateBounds.Bounds FourierSchur.Main.data n d w (τ - 2) ε
+                            (C * Real.log (2 * ↑n / ε) ^ c)
+def FourierSchur.Main.Theorem_1_1 : Prop :=
+∀ (τ : ℝ), FourierSchur.Rank.omega < τ → FourierSchur.Uniform.statement FourierSchur.Main.data τ
+def FourierSchur.GateBounds.Bounds : FourierSchur.GateBounds.Data → ℕ → ℕ → ℕ → ℝ → ℝ → ℝ → Prop :=
+fun D n d w p ε K =>
+  (FourierSchur.GateBounds.full D n).both (↑n ^ ((2 + p) / 2) * K) ε ∧
+    (FourierSchur.GateBounds.narrow D n w).both (FourierSchur.Recursion.weight p n w * K) ε ∧
+      (FourierSchur.GateBounds.short D n w).both (FourierSchur.Recursion.weight p n w * K) ε ∧
+        (FourierSchur.GateBounds.schur D n d).both
+          ((↑n * ↑(FourierSchur.GateBounds.bits d) + FourierSchur.Recursion.weight p n d) * K) ε
+'FourierSchur.Paper.theorem_1_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Theorem 1.1 and its two base entry points

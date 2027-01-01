@@ -1,0 +1,18 @@
+Comparator CLI excerpts for the paper theorem and 11 base targets.
+macOS, Lean 4.33.1, default kernel, no Landrun isolation.
+Configuration and input hashes (SHA-256)
+b000af11e9653c2089eb5086fff4a2e1d564db0097e7773b7e85ae362a98b145  QFT.lean
+07d26779ffef8cb6a9962ec669ed283c836d3f7a0f486806d4356fdcf06d3e96  QFTChallenge.lean
+969b187c40daf9c421a4f5d7a0898ae86e0f4ecd99fca9f1b60dc9037b790618  verification/paper.json
+dfa5213ef7530e028129df67d13d11e8fdc96e4c4ba48699d7d814ffc2cc487a  verification/cli.sh
+9bc6c345c26ff9cb2bf04188b4df6b6cb8d989890936cffe4215bd45b20db05a  original unsummarized transcript
+
+Building QFTChallenge
+Build completed successfully (4365 jobs).
+Exporting #[FourierSchur.Paper.theorem_1_1, FourierSchur.Main.theorem_1_1, FourierSchur.Main.paper_instances, FourierSchur.FourierCode.fields_injective, FourierSchur.FourierCode.images_injective, FourierSchur.FourierCode.pack_injective, FourierSchur.FourierCode.pairs_injective, FourierSchur.PositiveRefinement.positive_exists, FourierSchur.SchurCode.input_injective, FourierSchur.SchurCode.output_injective, FourierSchur.YoungForm.exists_rep, FourierSchur.YoungForm.rep_inverse, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce] from QFTChallenge
+Building QFT
+Build completed successfully (4365 jobs).
+Exporting #[FourierSchur.Paper.theorem_1_1, FourierSchur.Main.theorem_1_1, FourierSchur.Main.paper_instances, FourierSchur.FourierCode.fields_injective, FourierSchur.FourierCode.images_injective, FourierSchur.FourierCode.pack_injective, FourierSchur.FourierCode.pairs_injective, FourierSchur.PositiveRefinement.positive_exists, FourierSchur.SchurCode.input_injective, FourierSchur.SchurCode.output_injective, FourierSchur.YoungForm.exists_rep, FourierSchur.YoungForm.rep_inverse, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce] from QFT
+Running Lean default kernel on solution.
+Lean default kernel accepts the solution
+Your solution is okay!

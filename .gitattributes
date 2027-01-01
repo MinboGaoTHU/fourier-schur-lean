@@ -1,0 +1,11 @@
+* text=auto eol=lf
+*.pdf binary
+Reference/** linguist-generated=true
+QFTChallenge.lean linguist-generated=true
+Challenge.lean linguist-generated=true
+Vendor/** linguist-vendored=true
+tools/** linguist-vendored=true
+verification/*.tsv linguist-generated=true
+verification/*.json linguist-generated=true
+verification/recorded/** linguist-generated=true
+MANIFEST.sha256 linguist-generated=true

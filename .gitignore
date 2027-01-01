@@ -1,0 +1,13 @@
+.lake/
+.lean/
+*.olean
+*.olean.*
+*.ilean
+*.trace
+*.c.o
+*.pyc
+__pycache__/
+.DS_Store
+/per-target.tsv
+*.log
+!verification/recorded/*.log

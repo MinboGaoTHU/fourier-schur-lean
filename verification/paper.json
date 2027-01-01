@@ -1,0 +1,24 @@
+{
+  "challenge_module": "QFTChallenge",
+  "solution_module": "QFT",
+  "theorem_names": [
+    "FourierSchur.Paper.theorem_1_1",
+    "FourierSchur.Main.theorem_1_1",
+    "FourierSchur.Main.paper_instances",
+    "FourierSchur.FourierCode.fields_injective",
+    "FourierSchur.FourierCode.images_injective",
+    "FourierSchur.FourierCode.pack_injective",
+    "FourierSchur.FourierCode.pairs_injective",
+    "FourierSchur.PositiveRefinement.positive_exists",
+    "FourierSchur.SchurCode.input_injective",
+    "FourierSchur.SchurCode.output_injective",
+    "FourierSchur.YoungForm.exists_rep",
+    "FourierSchur.YoungForm.rep_inverse"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": false
+}

@@ -1,0 +1,57 @@
+Comparator CLI excerpts from the 11 base runs.
+The last three lines for each batch are verbatim.
+
+Batch 1  4675 primary  4675 checked
+Running Lean default kernel on solution.
+Lean default kernel accepts the solution
+Your solution is okay!
+
+Batch 2  4677 primary  4786 checked
+Running Lean default kernel on solution.
+Lean default kernel accepts the solution
+Your solution is okay!
+
+Batch 3  4782 primary  4955 checked
+Running Lean default kernel on solution.
+Lean default kernel accepts the solution
+Your solution is okay!
+
+Batch 4  4466 primary  4756 checked
+Running Lean default kernel on solution.
+Lean default kernel accepts the solution
+Your solution is okay!
+
+Batch 5  4260 primary  4538 checked
+Running Lean default kernel on solution.
+Lean default kernel accepts the solution
+Your solution is okay!
+
+Batch 6  3774 primary  4138 checked
+Running Lean default kernel on solution.
+Lean default kernel accepts the solution
+Your solution is okay!
+
+Batch 7  3237 primary  3540 checked
+Running Lean default kernel on solution.
+Lean default kernel accepts the solution
+Your solution is okay!
+
+Batch 8  4101 primary  4671 checked
+Running Lean default kernel on solution.
+Lean default kernel accepts the solution
+Your solution is okay!
+
+Batch 9  4077 primary  4702 checked
+Running Lean default kernel on solution.
+Lean default kernel accepts the solution
+Your solution is okay!
+
+Batch 10  4205 primary  5104 checked
+Running Lean default kernel on solution.
+Lean default kernel accepts the solution
+Your solution is okay!
+
+Batch 11  3360 primary  4704 checked
+Running Lean default kernel on solution.
+Lean default kernel accepts the solution
+Your solution is okay!

@@ -1,0 +1,5 @@
+Dependency axiom propext
+Dependency axiom Quot.sound
+Dependency axiom Classical.choice
+Kernel replay from empty environment for 178004 declarations
+PASS empty-environment Lean kernel replay for 45614 named targets and their dependencies
