@@ -1,0 +1,96 @@
+2027-01-01T11:45:46Z bash reproduce.sh all
+2027-01-01T11:45:47Z PASS 1,138 release files, including 1,085 Lean files
+2027-01-01T11:45:47Z PASS 82 paper items, 45,614 base targets, 11 batches and one additional theorem
+2027-01-01T11:45:47Z PASS axiom masks [45241, 44588, 42466] in order ['propext', 'Quot.sound', 'Classical.choice'], 315 empty
+2027-01-01T11:45:47Z PASS 1,070 base inputs, separate proof/reference roots, matching QFT statement
+2027-01-01T11:45:47Z PASS 1,982 local documentation links and both paper indices
+2027-01-01T11:45:47Z PASS historical kernel log excerpts and current paper input digests
+2027-01-01T11:45:47Z Running qft  (.lake/qft/qft.log)
+2027-01-01T11:46:07Z Build completed successfully (4364 jobs).
+2027-01-01T11:47:10Z FourierSchur.Paper.theorem_1_1 :
+2027-01-01T11:47:10Z   FourierSchur.Main.Theorem_1_1 ∧
+2027-01-01T11:47:10Z     ∀ (τ : ℝ),
+2027-01-01T11:47:10Z       FourierSchur.Rank.omega < τ →
+2027-01-01T11:47:10Z         ∃ C c,
+2027-01-01T11:47:10Z           0 < C ∧
+2027-01-01T11:47:10Z             0 < c ∧
+2027-01-01T11:47:10Z               ∀ (n d w : ℕ) (ε : ℝ),
+2027-01-01T11:47:10Z                 2 ≤ n →
+2027-01-01T11:47:10Z                   2 ≤ d →
+2027-01-01T11:47:10Z                     1 ≤ w →
+2027-01-01T11:47:10Z                       0 < ε →
+2027-01-01T11:47:10Z                         ε < 1 →
+2027-01-01T11:47:10Z                           FourierSchur.GateBounds.Bounds FourierSchur.Main.data n d w (τ - 2) ε
+2027-01-01T11:47:10Z                             (C * Real.log (2 * ↑n / ε) ^ c)
+2027-01-01T11:47:10Z def FourierSchur.Main.Theorem_1_1 : Prop :=
+2027-01-01T11:47:10Z ∀ (τ : ℝ), FourierSchur.Rank.omega < τ → FourierSchur.Uniform.statement FourierSchur.Main.data τ
+2027-01-01T11:47:10Z def FourierSchur.GateBounds.Bounds : FourierSchur.GateBounds.Data → ℕ → ℕ → ℕ → ℝ → ℝ → ℝ → Prop :=
+2027-01-01T11:47:10Z fun D n d w p ε K =>
+2027-01-01T11:47:10Z   (FourierSchur.GateBounds.full D n).both (↑n ^ ((2 + p) / 2) * K) ε ∧
+2027-01-01T11:47:10Z     (FourierSchur.GateBounds.narrow D n w).both (FourierSchur.Recursion.weight p n w * K) ε ∧
+2027-01-01T11:47:10Z       (FourierSchur.GateBounds.short D n w).both (FourierSchur.Recursion.weight p n w * K) ε ∧
+2027-01-01T11:47:10Z         (FourierSchur.GateBounds.schur D n d).both
+2027-01-01T11:47:10Z           ((↑n * ↑(FourierSchur.GateBounds.bits d) + FourierSchur.Recursion.weight p n d) * K) ε
+2027-01-01T11:47:10Z 'FourierSchur.Paper.theorem_1_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+2027-01-01T11:47:10Z PASS Theorem 1.1 and its two base entry points
+2027-01-01T11:47:11Z ✔ [1/15] Built Comparator.Util (268ms)
+2027-01-01T11:47:11Z ✔ [3/15] Built Export.Parse (807ms)
+2027-01-01T11:47:12Z ✔ [4/15] Built Comparator.Util:c.o (320ms)
+2027-01-01T11:47:13Z ✔ [6/20] Built Export.Parse:c.o (1.3s)
+2027-01-01T11:47:13Z ✔ [7/20] Built Comparator.Axioms (270ms)
+2027-01-01T11:47:13Z ✔ [8/20] Built Comparator.Axioms:c.o (134ms)
+2027-01-01T11:47:17Z ✔ [9/20] Built Export (3.3s)
+2027-01-01T11:47:17Z ✔ [10/20] Built Comparator.Compare (303ms)
+2027-01-01T11:47:18Z ✔ [11/20] Built Export:c.o (1.1s)
+2027-01-01T11:47:18Z ✔ [12/20] Built Comparator.Compare:c.o (177ms)
+2027-01-01T11:47:19Z ✔ [13/20] Built Main (611ms)
+2027-01-01T11:47:19Z ✔ [14/20] Built Comparator (208ms)
+2027-01-01T11:47:19Z ✔ [15/20] Built Comparator:c.o (43ms)
+2027-01-01T11:47:19Z ✔ [16/20] Built Main:c.o (96ms)
+2027-01-01T11:47:21Z ✔ [17/20] Built lean4export:exe (2.0s)
+2027-01-01T11:47:22Z ✔ [18/20] Built Main (861ms)
+2027-01-01T11:47:22Z ✔ [19/20] Built Main:c.o (387ms)
+2027-01-01T11:47:23Z ✔ [20/20] Built comparator:exe (684ms)
+2027-01-01T11:47:23Z Build completed successfully (20 jobs).
+2027-01-01T11:47:23Z Running paper  (.lake/qft/paper.log)
+2027-01-01T12:05:20Z Your solution is okay!
+2027-01-01T12:05:20Z Running solution  (.lake/qft/solution.log)
+2027-01-01T12:05:38Z Build completed successfully (4415 jobs).
+2027-01-01T12:06:18Z PASS individual axiom reports for 45614 theorems
+2027-01-01T12:06:18Z PASS 45,614 axiom reports match the recorded masks
+2027-01-01T12:06:18Z Running challenge  (.lake/qft/challenge.log)
+2027-01-01T12:06:29Z Build completed successfully (4415 jobs).
+2027-01-01T12:08:29Z PASS endpoints Comparator.compareAt and Comparator.checkAxioms for 27898 targets
+2027-01-01T12:08:29Z PASS obstructions Comparator.compareAt and Comparator.checkAxioms for 457 targets
+2027-01-01T12:08:29Z PASS comparator Comparator.compareAt and Comparator.checkAxioms for 45614 targets
+2027-01-01T12:08:29Z PASS axiom traversal from 83881 theorems and 27300 definitions
+2027-01-01T12:08:29Z Replaying 113073 declarations over the Lean and mathlib imports
+2027-01-01T12:23:53Z PASS Lean kernel replay of 539 solution modules
+2027-01-01T12:25:24Z Dependency axiom propext
+2027-01-01T12:25:24Z Dependency axiom Quot.sound
+2027-01-01T12:25:24Z Dependency axiom Classical.choice
+2027-01-01T12:25:24Z Kernel replay from empty environment for 178004 declarations
+2027-01-01T12:41:01Z PASS empty-environment Lean kernel replay for 45614 named targets and their dependencies
+2027-01-01T12:41:01Z Running batch-1  (.lake/qft/batch-1.log)
+2027-01-01T12:46:48Z Your solution is okay!
+2027-01-01T12:46:48Z Running batch-2  (.lake/qft/batch-2.log)
+2027-01-01T12:51:31Z Your solution is okay!
+2027-01-01T12:51:31Z Running batch-3  (.lake/qft/batch-3.log)
+2027-01-01T12:56:32Z Your solution is okay!
+2027-01-01T12:56:32Z Running batch-4  (.lake/qft/batch-4.log)
+2027-01-01T13:03:53Z Your solution is okay!
+2027-01-01T13:03:53Z Running batch-5  (.lake/qft/batch-5.log)
+2027-01-01T13:10:40Z Your solution is okay!
+2027-01-01T13:10:41Z Running batch-6  (.lake/qft/batch-6.log)
+2027-01-01T13:17:51Z Your solution is okay!
+2027-01-01T13:17:51Z Running batch-7  (.lake/qft/batch-7.log)
+2027-01-01T13:28:09Z Your solution is okay!
+2027-01-01T13:28:10Z Running batch-8  (.lake/qft/batch-8.log)
+2027-01-01T13:41:46Z Your solution is okay!
+2027-01-01T13:41:46Z Running batch-9  (.lake/qft/batch-9.log)
+2027-01-01T13:56:08Z Your solution is okay!
+2027-01-01T13:56:08Z Running batch-10  (.lake/qft/batch-10.log)
+2027-01-01T14:09:42Z Your solution is okay!
+2027-01-01T14:09:43Z Running batch-11  (.lake/qft/batch-11.log)
+2027-01-01T14:28:22Z Your solution is okay!
+2027-01-01T14:28:22Z exit 0

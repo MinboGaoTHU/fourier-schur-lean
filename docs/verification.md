@@ -2,13 +2,13 @@
 
 [English overview](../README.md) · [中文概览](../README.zh.md) · [Paper index](correspondence.md) · [Recorded results](../verification/recorded/)
 
-## Source layout and verification history
+## Full verification
 
-The public tree groups the proofs by mathematical topic. The 530 modules and their reference counterparts were moved together. The reorganization changed the qualified names of 8,628 base targets. The proof and reference texts were compared to the checked snapshot after reversing the module and namespace substitutions, allowing for section headings, comments and blank lines.
+**[`bash reproduce.sh all`](../verification/recorded/All.log) passed on 2027-01-01 UTC with exit code 0.** This run used Lean 4.33.1 on macOS and covers the current names in all [29 topics](modules.md). The 530 proof modules and their reference counterparts use the same layout. [`build-sources.json`](../verification/build-sources.json) pins the base sources. [`index.json`](../verification/index.json) pins the paper inputs and the ordered target names in each batch.
 
-**The full kernel and Comparator logs in [`recorded/`](../verification/recorded/) predate this renaming.** Their counts document the original checks. [`index.json`](../verification/index.json) and [`build-sources.json`](../verification/build-sources.json) refer to the current source tree. A source comparison does not replace Lean elaboration. Run `bash reproduce.sh all` to verify the renamed checkout end to end.
+The run reused Lake build artifacts for unchanged sources and started with an empty log directory. It recomputed the individual axiom reports, ran both kernel replays and invoked standalone Comparator for the paper and all 11 base batches. The UTC [transcript](../verification/recorded/All.log) starts with the integrity check on the input tree. Its file and link counts precede the addition of the transcript and the documentation update. The [release manifest](../MANIFEST.sha256) covers the final files.
 
-### Verification of the current layout
+### Smaller independent check
 
 Run `bash reproduce.sh sample` for a smaller build. It uses 11 proof modules, their 11 matched references and eight vendor modules, including the proofs of the rational rank bound, coset circuits and the Hermite basis construction. The [sample log](../verification/recorded/Sample.log) reports the Comparator library checks and kernel replay. The sample uses the same axiom policy as the full library.
 
@@ -29,7 +29,7 @@ The base library and the paper entry point are checked separately. [`Solution.le
 
 The 11 base batches have **45,614 distinct targets** and **50,569 checks** including repeats. Each target is assigned to one primary batch. Dependencies needed to compare statements can occur in more than one batch. The paper check adds **one** distinct target, bringing the union to **45,615**. The two base replay counts apply only to the base library.
 
-The base library and the additional paper theorem were verified in separate runs before the source reorganization. The original machine-specific CLI transcripts and compiled binaries are omitted. [`results.json`](../verification/recorded/results.json) records their digests for provenance. Binary digests can vary across platforms.
+[`results.json`](../verification/recorded/results.json) lists the run times, counts and SHA-256 digests of the checked inputs, per-target report, batch configurations, original CLI logs and tool binaries. The repository includes compact CLI excerpts. The original CLI logs contain local paths, and binary digests can vary across platforms.
 
 ## Prerequisites
 
@@ -50,7 +50,7 @@ If a Mathlib download was interrupted, run `lake exe cache get` again. Build and
 
 The repository includes [Comparator and lean4export](../tools/PROVENANCE.md). The standalone commands use Lean's default kernel. The optional Nanoda checker is disabled. For process isolation on Linux, install [Landrun](https://github.com/Zouuup/landrun) on `PATH` or set `COMPARATOR_LANDRUN` to its executable.
 
-**Use only trusted code without isolation.** On macOS without Landrun, [the runner](../verification/cli.sh) uses Comparator's bundled `fake-landrun.sh`. It runs the commands directly and provides no process isolation. This was the mode used for the local paper check. On Linux without Landrun, an explicit `QFT_TRUST_LOCAL=1` enables the same mode. This setting is also used in the manual GitHub workflow for a trusted revision. Never run untrusted changes this way.
+**Use only trusted code without isolation.** On macOS without Landrun, [the runner](../verification/cli.sh) uses Comparator's bundled `fake-landrun.sh`. It runs the commands directly and provides no process isolation. The recorded full run used this mode. On Linux without Landrun, an explicit `QFT_TRUST_LOCAL=1` enables the same mode. This setting is also used in the manual GitHub workflow for a trusted revision. Never run untrusted changes this way.
 
 ```bash
 bash reproduce.sh paper
@@ -68,9 +68,13 @@ Use `bash reproduce.sh cli` for all 11 batches or `bash reproduce.sh all` for th
 
 - [`verification/paper.tsv`](../verification/paper.tsv) has one row per numbered paper item. `entry` is the main declaration and `related` lists the supporting results. Definition rows point to theorems using the definition. [Supporting results](support.md) include material outside the numbered list. The PDF ends with Appendix I.
 - [`verification/targets.tsv`](../verification/targets.tsv) gives each base target's fully qualified name, module, line, primary batch, additional batches and axiom mask. For example, `MainResults/Theorem` refers to `FourierSchur/MainResults/Theorem.lean`. For the paper theorem, see [`QFT.lean`](../QFT.lean#L17).
-- The three mask bits are `propext`, `Quot.sound` and `Classical.choice` in that order. The counts are 45,241, 44,587 and 42,463. A total of 315 base targets have mask `000`. [`PerTarget.lean`](../verification/PerTarget.lean) fails on an unlisted axiom and writes `per-target.tsv` for comparison.
+- The three mask bits are `propext`, `Quot.sound` and `Classical.choice` in that order. The counts are 45,241, 44,588 and 42,466. A total of 315 base targets have mask `000`. [`PerTarget.lean`](../verification/PerTarget.lean) fails on an unlisted axiom and writes `per-target.tsv` for comparison.
 - `python3 verification/verify.py batch 3` writes the third configuration to `.lake/qft/part-003.json`. Primary names retain file order. Additional names follow in sorted order. The current digest in [`index.json`](../verification/index.json) covers the ordered UTF-8 names, one per line with a final newline.
 - [`Replay.lean`](../verification/Replay.lean) reads the two base environments independently, compares declarations, checks axioms and replays local proof declarations. [`ClosedKernel.lean`](../verification/ClosedKernel.lean) follows type and value dependencies from the base target list. It rejects unsafe or partial dependencies and disallowed axioms before replay.
+
+### Correction to the axiom records
+
+The [three batch 9 lemmas](../FourierSchur/Recursion/TreeStart.lean#L287-L300) in `FourierSchur.RecursiveCompiler.Tree` use all three permitted axioms. Repeated traversals returned `111` for `row_bill` (previously `100`), `perm_tensor` and `perm_cost` (both previously `110`). The target table and aggregate counts now agree with the [per-target check](../verification/recorded/PerTarget.log). The Lean proofs, permitted axioms and exact comparison of every mask are unchanged.
 
 ## Trust boundary
 

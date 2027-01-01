@@ -36697,9 +36697,9 @@ FourierSchur.RecursiveCompiler.Tree.relaxation	Recursion/TreeStart	217	9	-	111
 FourierSchur.RecursiveCompiler.Tree.row_load	Recursion/TreeStart	222	9	-	100
 FourierSchur.RecursiveCompiler.Tree.turn_load	Recursion/TreeStart	225	9	-	100
 FourierSchur.RecursiveCompiler.Tree.turn_error	Recursion/TreeStart	229	9	-	111
-FourierSchur.RecursiveCompiler.Tree.row_bill	Recursion/TreeStart	287	9	-	100
-FourierSchur.RecursiveCompiler.Tree.perm_tensor	Recursion/TreeStart	292	9	-	110
-FourierSchur.RecursiveCompiler.Tree.perm_cost	Recursion/TreeStart	296	9	-	110
+FourierSchur.RecursiveCompiler.Tree.row_bill	Recursion/TreeStart	287	9	-	111
+FourierSchur.RecursiveCompiler.Tree.perm_tensor	Recursion/TreeStart	292	9	-	111
+FourierSchur.RecursiveCompiler.Tree.perm_cost	Recursion/TreeStart	296	9	-	111
 FourierSchur.RecursiveCompiler.Tree.signed	Recursion/TreeStart	302	9	-	111
 FourierSchur.RecursiveCompiler.Tree.root_cost	Recursion/TreeStart	317	9	-	111
 FourierSchur.RecursiveCompiler.Tree.leaf_ok	Recursion/TreeLeaf	49	9	-	111

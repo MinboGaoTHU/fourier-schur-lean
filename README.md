@@ -29,6 +29,8 @@ Other starting points include [Lemma 6.1 on the Hecke basis change](FourierSchur
 
 ## Check the proof
 
+**Full verification passed on 2027-01-01 UTC with Lean 4.33.1.** [`bash reproduce.sh all`](verification/recorded/All.log) exited with code 0. Comparator checked **45,615 distinct targets** across the [base library](verification/recorded/BaseCLI.log) and the [paper entry point](verification/recorded/Paper.log), including Theorem 1.1. All 45,614 individual base axiom reports matched. Both [module replay](verification/recorded/Replay.log) and [replay from an empty environment](verification/recorded/ClosedKernel.log) passed.
+
 Install [elan](https://github.com/leanprover/elan), Git, Bash and Python 3.9 or later. The toolchain and [Mathlib revision](lake-manifest.json#L6-L14) are pinned. The first Lean run needs network access and can take considerable time. The offline check only needs Bash and Python.
 
 ```bash
@@ -55,9 +57,7 @@ import QFT
 | Run the 11 standalone base batches | `bash reproduce.sh cli` |
 | Run the full checks in sequence | `bash reproduce.sh all` |
 
-Read the [system requirements and isolation notes](docs/verification.md) before running Comparator. The [recorded base checks](verification/recorded/results.json) cover **45,614 distinct targets** in 530 proof modules. The [paper configuration](verification/paper.json) adds one theorem and rechecks 11 base targets. [`Reference/`](Reference/) and [`QFTChallenge.lean`](QFTChallenge.lean) contain intentional `sorry` placeholders for statement comparison. The proof trees use separate imports.
-
-The [full verification records](docs/verification.md) predate the reorganization into [29 topics](docs/modules.md). The source checks and [sample replay](verification/recorded/Sample.log) use the current names. Run `bash reproduce.sh all` to verify the current checkout in full.
+Read the [system requirements and isolation notes](docs/verification.md) before running Comparator. The [results](verification/recorded/results.json) cover 530 proof modules in [29 topics](docs/modules.md). The [paper configuration](verification/paper.json) adds one theorem and rechecks 11 base targets. [`Reference/`](Reference/) and [`QFTChallenge.lean`](QFTChallenge.lean) contain intentional `sorry` placeholders for statement comparison. The proof modules do not import these references.
 
 ## Navigate the repository
 

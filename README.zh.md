@@ -29,6 +29,8 @@
 
 ## 本地验证
 
+**2027-01-01（UTC），Lean 4.33.1 全量验证通过。** [`bash reproduce.sh all`](verification/recorded/All.log) 以退出码 0 结束。[基础库](verification/recorded/BaseCLI.log)和[论文入口](verification/recorded/Paper.log)的 Comparator 检查合计覆盖 **45,615 个不同目标**，包括主定理 1.1。基础库 45,614 条公理依赖记录逐项匹配。[模块重放](verification/recorded/Replay.log)和[从空环境开始的内核重放](verification/recorded/ClosedKernel.log)均通过。
+
 离线检查只需 Bash 和 Python 3.9 或更高版本。运行 Lean 还需安装 Git 和 [elan](https://github.com/leanprover/elan)。仓库固定了 Lean 版本和 [Mathlib 提交](lake-manifest.json#L6-L14)。首次构建要联网下载依赖，耗时较长。
 
 ```bash
@@ -55,9 +57,7 @@ import QFT
 | 依次运行基础库的 11 批独立 Comparator | `bash reproduce.sh cli` |
 | 顺序执行全量检查 | `bash reproduce.sh all` |
 
-运行 Comparator 前请先看[环境与隔离说明](docs/verification.md)。[基础库的验收记录](verification/recorded/results.json)覆盖 530 个证明模块中的 **45,614 个不同目标**。[论文主定理配置](verification/paper.json)新增 1 个目标并复查 11 个基础目标。[`Reference/`](Reference/) 和 [`QFTChallenge.lean`](QFTChallenge.lean) 是供 Comparator 比较的参考陈述，特意保留了 `sorry`。证明侧单独导入，不依赖这些占位证明。
-
-[完整验收记录](docs/verification.md)来自按主题整理和改名之前的版本。[29 个主题目录](docs/modules.md)已通过源码检查，[抽样重放](verification/recorded/Sample.log)使用当前版本。可执行 `bash reproduce.sh all` 对当前版本重新做全量验证。
+运行 Comparator 前请先看[环境与隔离说明](docs/verification.md)。[验收记录](verification/recorded/results.json)覆盖 [29 个主题](docs/modules.md)下的 530 个证明模块。[论文入口配置](verification/paper.json)新增 1 个定理并复查 11 个基础目标。[`Reference/`](Reference/) 和 [`QFTChallenge.lean`](QFTChallenge.lean) 是供 Comparator 比较的参考陈述，特意保留了 `sorry`。证明模块不导入这些参考陈述。
 
 ## 目录
 
